@@ -23,38 +23,7 @@
             <groupId>com.aitrain.platform</groupId>
             <artifactId>platform-auth</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.aitrain.platform</groupId>
-            <artifactId>crm-service</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.aitrain.platform</groupId>
-            <artifactId>student-service</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.aitrain.platform</groupId>
-            <artifactId>lms-service</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.aitrain.platform</groupId>
-            <artifactId>finance-service</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.aitrain.platform</groupId>
-            <artifactId>career-service</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.aitrain.platform</groupId>
-            <artifactId>bi-service</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.aitrain.platform</groupId>
-            <artifactId>notification-service</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>com.aitrain.platform</groupId>
-            <artifactId>admin-service</artifactId>
-        </dependency>
+        <!-- 业务模块随各阶段增量加入，避免空模块传递依赖干扰启动 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>

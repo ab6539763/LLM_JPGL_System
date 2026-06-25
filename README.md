@@ -46,8 +46,30 @@
 | 阶段 | 状态 | 内容 |
 |------|------|------|
 | 第一阶段 | ✅ 完成 | 架构设计、ER、目录结构 |
-| 第二阶段 | 待开始 | 基础框架（common、auth、Flyway） |
+| 第二阶段 | ✅ 完成 | 基础框架（common、auth、Flyway、可启动） |
 | 第三阶段~第十一阶段 | 规划中 | 业务模块、前端、测试、部署 |
+
+## 快速启动（第二阶段）
+
+```bash
+# 1. 启动依赖（或使用本地 PostgreSQL + Redis）
+docker compose up -d
+
+# 2. 编译安装
+mvn clean install -DskipTests
+
+# 3. 启动应用
+mvn spring-boot:run -pl platform-bootstrap -Dspring-boot.run.profiles=dev
+
+# 4. 登录测试
+curl -X POST http://localhost:8081/api/v1/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"tenantCode":"demo","username":"admin","password":"Admin@123456"}'
+```
+
+默认账号：`demo` / `admin` / `Admin@123456`
+
+API 文档：http://localhost:8081/swagger-ui.html
 
 ## 本阶段验证方式（第一阶段）
 
