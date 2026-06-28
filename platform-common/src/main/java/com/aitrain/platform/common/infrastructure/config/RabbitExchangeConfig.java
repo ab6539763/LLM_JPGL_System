@@ -1,6 +1,6 @@
 package com.aitrain.platform.common.infrastructure.config;
 
-import com.aitrain.platform.common.infrastructure.event.RabbitDomainEventPublisher;
+import com.aitrain.platform.common.infrastructure.event.DomainEventConstants;
 import org.springframework.amqp.core.TopicExchange;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.context.annotation.Bean;
@@ -15,6 +15,6 @@ public class RabbitExchangeConfig {
 
     @Bean
     public TopicExchange platformEventExchange() {
-        return new TopicExchange(RabbitDomainEventPublisher.EXCHANGE, true, false);
+        return new TopicExchange(DomainEventConstants.EXCHANGE, true, false);
     }
 }

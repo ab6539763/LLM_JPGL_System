@@ -10,7 +10,7 @@ import com.aitrain.platform.crm.domain.entity.EnrollmentOrder;
 import com.aitrain.platform.crm.domain.entity.Opportunity;
 import com.aitrain.platform.crm.domain.enums.EnrollmentOrderStatus;
 import com.aitrain.platform.crm.domain.enums.OpportunityStage;
-import com.aitrain.platform.crm.domain.event.OrderPaidEvent;
+import com.aitrain.platform.common.domain.event.integration.OrderPaidEvent;
 import com.aitrain.platform.crm.infrastructure.mapper.EnrollmentOrderMapper;
 import com.aitrain.platform.crm.infrastructure.mapper.OpportunityMapper;
 import com.aitrain.platform.crm.interfaces.dto.CreateEnrollmentOrderRequest;

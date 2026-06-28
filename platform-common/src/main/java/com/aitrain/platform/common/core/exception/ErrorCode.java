@@ -34,6 +34,14 @@ public enum ErrorCode {
     OPPORTUNITY_NOT_FOUND(3201, "商机不存在"),
     ORDER_NOT_FOUND(3301, "报名单不存在"),
     ORDER_STATUS_INVALID(3302, "报名单状态不允许此操作"),
+    STUDENT_NOT_FOUND(4001, "学员不存在"),
+    STUDENT_ALREADY_EXISTS(4002, "该订单已创建学员档案"),
+    CLASS_NOT_FOUND(4101, "班级不存在"),
+    CLASS_FULL(4102, "班级已满"),
+    COURSE_NOT_FOUND(4201, "课程不存在"),
+    SCHEDULE_CONFLICT(4301, "排课时间冲突"),
+    SCHEDULE_NOT_FOUND(4302, "课表不存在"),
+    ATTENDANCE_EXISTS(4401, "考勤记录已存在"),
     INTERNAL_ERROR(5000, "系统内部错误");
 
     private final int code;

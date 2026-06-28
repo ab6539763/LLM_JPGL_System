@@ -40,6 +40,7 @@
 | 技术选型 | [docs/phase1/TECH_STACK.md](docs/phase1/TECH_STACK.md) |
 | 合规设计 | [docs/phase1/COMPLIANCE.md](docs/phase1/COMPLIANCE.md) |
 | 目录结构 | [docs/phase1/PROJECT_STRUCTURE.md](docs/phase1/PROJECT_STRUCTURE.md) |
+| 第四阶段验证 | [docs/phase4/VERIFICATION.md](docs/phase4/VERIFICATION.md) |
 
 ## 交付阶段
 
@@ -48,7 +49,8 @@
 | 第一阶段 | ✅ 完成 | 架构设计、ER、目录结构 |
 | 第二阶段 | ✅ 完成 | 基础框架（common、auth、Flyway、可启动） |
 | 第三阶段 | ✅ 完成 | CRM/SCRM（线索→商机→成交 + 事件） |
-| 第四阶段~第十一阶段 | 规划中 | 学员/LMS、财务、前端、部署 |
+| 第四阶段 | ✅ 完成 | 学员服务 + LMS 教务（排课、考勤课消、作业测评） |
+| 第五阶段~第十一阶段 | 规划中 | 财务、就业、前端、部署 |
 
 ## 快速启动（第二阶段）
 
