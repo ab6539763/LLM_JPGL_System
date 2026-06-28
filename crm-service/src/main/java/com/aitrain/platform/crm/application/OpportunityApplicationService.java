@@ -11,7 +11,7 @@ import com.aitrain.platform.crm.domain.entity.Lead;
 import com.aitrain.platform.crm.domain.entity.Opportunity;
 import com.aitrain.platform.crm.domain.enums.LeadStatus;
 import com.aitrain.platform.crm.domain.enums.OpportunityStage;
-import com.aitrain.platform.crm.domain.event.LeadConvertedEvent;
+import com.aitrain.platform.common.domain.event.integration.LeadConvertedEvent;
 import com.aitrain.platform.crm.domain.service.ComplianceCheckService;
 import com.aitrain.platform.crm.domain.service.LeadDomainService;
 import com.aitrain.platform.crm.infrastructure.mapper.CustomerMapper;

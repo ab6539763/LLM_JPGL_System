@@ -12,7 +12,7 @@
 
     <artifactId>bi-service</artifactId>
     <name>BI Service</name>
-    <description>数据看板/数据中台：指标体系、多维分析、驾驶舱</description>
+    <description>数据看板：指标定义、事件事实表、KPI 快照</description>
 
     <dependencies>
         <dependency>
@@ -22,6 +22,15 @@
         <dependency>
             <groupId>com.aitrain.platform</groupId>
             <artifactId>platform-auth</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>
