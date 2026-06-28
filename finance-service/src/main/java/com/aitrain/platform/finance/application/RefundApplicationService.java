@@ -6,6 +6,7 @@ import com.aitrain.platform.common.core.exception.BusinessException;
 import com.aitrain.platform.common.core.exception.ErrorCode;
 import com.aitrain.platform.common.core.result.PageResult;
 import com.aitrain.platform.common.domain.event.DomainEventPublisher;
+import com.aitrain.platform.common.domain.event.integration.RefundAppliedEvent;
 import com.aitrain.platform.common.domain.event.integration.RefundApprovedEvent;
 import com.aitrain.platform.common.tenant.TenantContext;
 import com.aitrain.platform.finance.domain.entity.EscrowAccount;
@@ -90,6 +91,14 @@ public class RefundApplicationService {
 
         account.setAccountStatus("FROZEN");
         escrowAccountMapper.updateById(account);
+
+        RefundAppliedEvent appliedEvent = new RefundAppliedEvent();
+        appliedEvent.setRefundRequestId(refund.getId());
+        appliedEvent.setRefundNo(refund.getRefundNo());
+        appliedEvent.setStudentId(refund.getStudentId());
+        appliedEvent.setOrderId(refund.getOrderId());
+        appliedEvent.setCalculatedAmount(refund.getCalculatedAmount());
+        eventPublisher.publish(appliedEvent);
 
         return toVO(refund);
     }

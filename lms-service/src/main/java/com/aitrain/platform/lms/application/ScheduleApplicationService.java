@@ -3,6 +3,7 @@ package com.aitrain.platform.lms.application;
 import com.aitrain.platform.common.core.exception.BusinessException;
 import com.aitrain.platform.common.core.exception.ErrorCode;
 import com.aitrain.platform.common.domain.event.DomainEventPublisher;
+import com.aitrain.platform.common.domain.event.integration.CourseCompletedEvent;
 import com.aitrain.platform.common.domain.event.integration.LessonConsumedEvent;
 import com.aitrain.platform.common.tenant.TenantContext;
 import com.aitrain.platform.lms.domain.entity.Attendance;
@@ -26,6 +27,7 @@ import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Service
@@ -126,6 +128,46 @@ public class ScheduleApplicationService {
         event.setConsumedAmount(unitAmount);
         event.setIdempotentKey(idempotentKey);
         eventPublisher.publish(event);
+
+        checkCourseCompletion(studentId, schedule.getClassId());
+    }
+
+    private void checkCourseCompletion(Long studentId, Long classId) {
+        try {
+            String status = jdbcTemplate.queryForObject(
+                    "SELECT enrollment_status FROM student.student WHERE id = ? AND deleted = 0",
+                    String.class, studentId);
+            if ("COMPLETED".equals(status)) {
+                return;
+            }
+            Integer consumed = jdbcTemplate.queryForObject("""
+                    SELECT COUNT(*) FROM lms.lesson_consumption
+                    WHERE student_id = ? AND class_id = ? AND deleted = 0
+                    """, Integer.class, studentId, classId);
+            Integer total = jdbcTemplate.queryForObject("""
+                    SELECT c.total_lessons FROM lms.training_class tc
+                    JOIN lms.course c ON tc.course_id = c.id
+                    WHERE tc.id = ? AND tc.deleted = 0
+                    """, Integer.class, classId);
+            if (consumed == null || total == null || consumed < total) {
+                return;
+            }
+            Map<String, Object> info = jdbcTemplate.queryForMap("""
+                    SELECT tc.course_id, c.course_name FROM lms.training_class tc
+                    JOIN lms.course c ON tc.course_id = c.id
+                    WHERE tc.id = ? AND tc.deleted = 0
+                    """, classId);
+
+            CourseCompletedEvent completedEvent = new CourseCompletedEvent();
+            completedEvent.setStudentId(studentId);
+            completedEvent.setClassId(classId);
+            completedEvent.setCourseId(((Number) info.get("course_id")).longValue());
+            completedEvent.setCourseName((String) info.get("course_name"));
+            completedEvent.setTotalLessons(total);
+            eventPublisher.publish(completedEvent);
+        } catch (Exception e) {
+            // 结业检测失败不阻断考勤
+        }
     }
 
     private BigDecimal calculateUnitAmount(Long studentId, Long classId) {

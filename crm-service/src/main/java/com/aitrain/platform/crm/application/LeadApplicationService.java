@@ -11,7 +11,7 @@ import com.aitrain.platform.crm.domain.entity.Channel;
 import com.aitrain.platform.crm.domain.entity.Lead;
 import com.aitrain.platform.crm.domain.enums.LeadStatus;
 import com.aitrain.platform.crm.domain.enums.PoolType;
-import com.aitrain.platform.crm.domain.event.LeadAssignedEvent;
+import com.aitrain.platform.common.domain.event.integration.LeadAssignedEvent;
 import com.aitrain.platform.crm.domain.event.LeadCreatedEvent;
 import com.aitrain.platform.crm.domain.service.LeadDomainService;
 import com.aitrain.platform.crm.infrastructure.mapper.ChannelMapper;

@@ -48,6 +48,11 @@ public enum ErrorCode {
     REFUND_POLICY_NOT_FOUND(4601, "退费政策不存在"),
     REFUND_REQUEST_NOT_FOUND(4602, "退费申请不存在"),
     REFUND_REQUEST_INVALID(4603, "退费申请状态不允许此操作"),
+    JOB_NOT_FOUND(4701, "岗位不存在"),
+    JOB_APPLICATION_NOT_FOUND(4702, "投递记录不存在"),
+    JOB_APPLICATION_INVALID(4703, "投递状态不允许此操作"),
+    EMPLOYMENT_RECORD_NOT_FOUND(4801, "就业登记不存在"),
+    STUDENT_NOT_GRADUATED(4802, "学员尚未结业，不可投递"),
     INTERNAL_ERROR(5000, "系统内部错误");
 
     private final int code;

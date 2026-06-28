@@ -6,6 +6,7 @@ import com.aitrain.platform.common.core.exception.ErrorCode;
 import com.aitrain.platform.common.core.result.PageResult;
 import com.aitrain.platform.common.domain.event.DomainEventPublisher;
 import com.aitrain.platform.common.domain.event.integration.ClassAssignedEvent;
+import com.aitrain.platform.common.domain.event.integration.CourseCompletedEvent;
 import com.aitrain.platform.common.domain.event.integration.OrderPaidEvent;
 import com.aitrain.platform.common.domain.event.integration.RefundApprovedEvent;
 import com.aitrain.platform.common.domain.event.integration.StudentCreatedEvent;
@@ -68,6 +69,23 @@ public class StudentApplicationService {
                 student.setEnrollmentStatus(EnrollmentStatus.REFUNDED.name());
                 studentMapper.updateById(student);
                 log.info("学员 {} 退费完成，学籍状态更新为 REFUNDED", student.getStudentNo());
+            }
+        } finally {
+            TenantContext.clear();
+        }
+    }
+
+    @EventListener
+    @Transactional
+    public void onCourseCompleted(CourseCompletedEvent event) {
+        TenantContext.setTenantId(event.getTenantId());
+        try {
+            Student student = studentMapper.selectById(event.getStudentId());
+            if (student != null && !EnrollmentStatus.COMPLETED.name().equals(student.getEnrollmentStatus())) {
+                student.setEnrollmentStatus(EnrollmentStatus.COMPLETED.name());
+                student.setCompletedAt(LocalDateTime.now());
+                studentMapper.updateById(student);
+                log.info("学员 {} 课程结业", student.getStudentNo());
             }
         } finally {
             TenantContext.clear();
