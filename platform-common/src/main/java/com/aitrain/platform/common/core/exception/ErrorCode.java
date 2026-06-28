@@ -42,6 +42,12 @@ public enum ErrorCode {
     SCHEDULE_CONFLICT(4301, "排课时间冲突"),
     SCHEDULE_NOT_FOUND(4302, "课表不存在"),
     ATTENDANCE_EXISTS(4401, "考勤记录已存在"),
+    ESCROW_ACCOUNT_NOT_FOUND(4501, "资金账户不存在"),
+    INSUFFICIENT_REFUNDABLE_BALANCE(4502, "可退余额不足"),
+    REVENUE_ALREADY_RECOGNIZED(4503, "该课消已确认收入"),
+    REFUND_POLICY_NOT_FOUND(4601, "退费政策不存在"),
+    REFUND_REQUEST_NOT_FOUND(4602, "退费申请不存在"),
+    REFUND_REQUEST_INVALID(4603, "退费申请状态不允许此操作"),
     INTERNAL_ERROR(5000, "系统内部错误");
 
     private final int code;

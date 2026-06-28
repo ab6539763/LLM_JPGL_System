@@ -7,6 +7,7 @@ import com.aitrain.platform.common.core.result.PageResult;
 import com.aitrain.platform.common.domain.event.DomainEventPublisher;
 import com.aitrain.platform.common.domain.event.integration.ClassAssignedEvent;
 import com.aitrain.platform.common.domain.event.integration.OrderPaidEvent;
+import com.aitrain.platform.common.domain.event.integration.RefundApprovedEvent;
 import com.aitrain.platform.common.domain.event.integration.StudentCreatedEvent;
 import com.aitrain.platform.common.tenant.TenantContext;
 import com.aitrain.platform.student.domain.entity.ClassEnrollment;
@@ -48,6 +49,26 @@ public class StudentApplicationService {
         TenantContext.setTenantId(event.getTenantId());
         try {
             createFromOrder(event);
+        } finally {
+            TenantContext.clear();
+        }
+    }
+
+    @EventListener
+    @Transactional
+    public void onRefundApproved(RefundApprovedEvent event) {
+        TenantContext.setTenantId(event.getTenantId());
+        try {
+            Student student = studentMapper.selectOne(new LambdaQueryWrapper<Student>()
+                    .eq(Student::getTenantId, event.getTenantId())
+                    .eq(Student::getOrderId, event.getOrderId())
+                    .eq(Student::getDeleted, 0)
+                    .last("LIMIT 1"));
+            if (student != null) {
+                student.setEnrollmentStatus(EnrollmentStatus.REFUNDED.name());
+                studentMapper.updateById(student);
+                log.info("学员 {} 退费完成，学籍状态更新为 REFUNDED", student.getStudentNo());
+            }
         } finally {
             TenantContext.clear();
         }

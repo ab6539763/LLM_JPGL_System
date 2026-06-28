@@ -41,6 +41,7 @@
 | 合规设计 | [docs/phase1/COMPLIANCE.md](docs/phase1/COMPLIANCE.md) |
 | 目录结构 | [docs/phase1/PROJECT_STRUCTURE.md](docs/phase1/PROJECT_STRUCTURE.md) |
 | 第四阶段验证 | [docs/phase4/VERIFICATION.md](docs/phase4/VERIFICATION.md) |
+| 第五阶段验证 | [docs/phase5/VERIFICATION.md](docs/phase5/VERIFICATION.md) |
 
 ## 交付阶段
 
@@ -50,7 +51,8 @@
 | 第二阶段 | ✅ 完成 | 基础框架（common、auth、Flyway、可启动） |
 | 第三阶段 | ✅ 完成 | CRM/SCRM（线索→商机→成交 + 事件） |
 | 第四阶段 | ✅ 完成 | 学员服务 + LMS 教务（排课、考勤课消、作业测评） |
-| 第五阶段~第十一阶段 | 规划中 | 财务、就业、前端、部署 |
+| 第五阶段 | ✅ 完成 | 财务合规（资金分账、课消收入确认、退费引擎） |
+| 第六阶段~第十一阶段 | 规划中 | 就业、前端、部署 |
 
 ## 快速启动（第二阶段）
 
