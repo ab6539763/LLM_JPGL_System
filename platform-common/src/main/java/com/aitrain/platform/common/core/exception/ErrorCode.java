@@ -27,6 +27,13 @@ public enum ErrorCode {
     DEPT_NOT_FOUND(1301, "部门不存在"),
     CAMPUS_NOT_FOUND(1302, "校区不存在"),
     COMPLIANCE_BLOCKED(2001, "内容包含违规信息"),
+    LEAD_NOT_FOUND(3001, "线索不存在"),
+    LEAD_DUPLICATE(3002, "线索已存在跟进人"),
+    LEAD_STATUS_INVALID(3003, "线索状态不允许此操作"),
+    CHANNEL_NOT_FOUND(3101, "渠道不存在"),
+    OPPORTUNITY_NOT_FOUND(3201, "商机不存在"),
+    ORDER_NOT_FOUND(3301, "报名单不存在"),
+    ORDER_STATUS_INVALID(3302, "报名单状态不允许此操作"),
     INTERNAL_ERROR(5000, "系统内部错误");
 
     private final int code;

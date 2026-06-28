@@ -23,6 +23,10 @@
             <groupId>com.aitrain.platform</groupId>
             <artifactId>platform-auth</artifactId>
         </dependency>
+        <dependency>
+            <groupId>com.aitrain.platform</groupId>
+            <artifactId>crm-service</artifactId>
+        </dependency>
         <!-- 业务模块随各阶段增量加入，避免空模块传递依赖干扰启动 -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
