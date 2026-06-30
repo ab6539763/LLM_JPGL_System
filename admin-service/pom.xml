@@ -12,7 +12,7 @@
 
     <artifactId>admin-service</artifactId>
     <name>Admin Service</name>
-    <description>系统管理：字典、参数、租户、审批流、合规规则、审计查询</description>
+    <description>系统管理：字典、参数、合规规则、审计查询</description>
 
     <dependencies>
         <dependency>
@@ -24,8 +24,13 @@
             <artifactId>platform-auth</artifactId>
         </dependency>
         <dependency>
-            <groupId>org.flowable</groupId>
-            <artifactId>flowable-spring-boot-starter</artifactId>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jdbc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <optional>true</optional>
         </dependency>
         <dependency>
             <groupId>org.projectlombok</groupId>

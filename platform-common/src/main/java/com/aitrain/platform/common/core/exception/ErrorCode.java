@@ -53,6 +53,9 @@ public enum ErrorCode {
     JOB_APPLICATION_INVALID(4703, "投递状态不允许此操作"),
     EMPLOYMENT_RECORD_NOT_FOUND(4801, "就业登记不存在"),
     STUDENT_NOT_GRADUATED(4802, "学员尚未结业，不可投递"),
+    DICT_NOT_FOUND(4901, "字典不存在"),
+    CONFIG_NOT_FOUND(4902, "系统参数不存在"),
+    COMPLIANCE_RULE_NOT_FOUND(4903, "合规规则不存在"),
     INTERNAL_ERROR(5000, "系统内部错误");
 
     private final int code;

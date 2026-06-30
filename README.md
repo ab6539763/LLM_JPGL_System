@@ -44,6 +44,7 @@
 | 第五阶段验证 | [docs/phase5/VERIFICATION.md](docs/phase5/VERIFICATION.md) |
 | 第六阶段验证 | [docs/phase6/VERIFICATION.md](docs/phase6/VERIFICATION.md) |
 | 第七阶段验证 | [docs/phase7/VERIFICATION.md](docs/phase7/VERIFICATION.md) |
+| 第八阶段验证 | [docs/phase8/VERIFICATION.md](docs/phase8/VERIFICATION.md) |
 
 ## 交付阶段
 
@@ -56,7 +57,8 @@
 | 第五阶段 | ✅ 完成 | 财务合规（资金分账、课消收入确认、退费引擎） |
 | 第六阶段 | ✅ 完成 | 就业服务 + 通知 + 领域事件闭环 |
 | 第七阶段 | ✅ 完成 | BI 数据看板（事件事实表 + KPI 快照） |
-| 第八阶段~第十一阶段 | 规划中 | Admin、前端、部署 |
+| 第八阶段 | ✅ 完成 | Admin 系统管理 + API Gateway |
+| 第九阶段~第十一阶段 | 规划中 | 前端、测试、部署 |
 
 ## 快速启动（第二阶段）
 
