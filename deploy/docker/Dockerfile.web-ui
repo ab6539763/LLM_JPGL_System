@@ -1,0 +1,19 @@
+# syntax=docker/dockerfile:1
+
+FROM node:20-alpine AS build
+WORKDIR /app
+COPY web-ui/package.json web-ui/package-lock.json ./
+RUN npm ci
+COPY web-ui/ .
+RUN npm run build
+
+FROM nginx:1.27-alpine
+RUN apk add --no-cache gettext
+COPY deploy/docker/nginx.conf.template /etc/nginx/templates/default.conf.template
+COPY deploy/docker/docker-entrypoint-webui.sh /docker-entrypoint-webui.sh
+RUN chmod +x /docker-entrypoint-webui.sh
+COPY --from=build /app/dist /usr/share/nginx/html
+EXPOSE 80
+HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
+  CMD wget -qO- http://localhost/ | grep -q '<!DOCTYPE html>' || exit 1
+ENTRYPOINT ["/docker-entrypoint-webui.sh"]

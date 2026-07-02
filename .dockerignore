@@ -1,0 +1,14 @@
+.git
+.github
+**/.idea
+**/.vscode
+**/target
+**/node_modules
+**/dist
+**/*.iml
+**/.DS_Store
+coverage-report
+docs
+*.md
+!web-ui/package.json
+!web-ui/package-lock.json

@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "atp.fullname" . }}-bootstrap
+  labels:
+    {{- include "atp.labels" . | nindent 4 }}
+    app.kubernetes.io/component: bootstrap
+spec:
+  replicas: {{ .Values.bootstrap.replicaCount }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: {{ .Release.Name }}
+      app.kubernetes.io/component: bootstrap
+  template:
+    metadata:
+      labels:
+        {{- include "atp.labels" . | nindent 8 }}
+        app.kubernetes.io/component: bootstrap
+    spec:
+      {{- with .Values.image.pullSecrets }}
+      imagePullSecrets:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      containers:
+        - name: bootstrap
+          image: {{ include "atp.image" (dict "Values" .Values "repository" .Values.bootstrap.image.repository "tag" .Values.bootstrap.image.tag) }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          ports:
+            - name: http
+              containerPort: 8081
+          envFrom:
+            - configMapRef:
+                name: {{ include "atp.fullname" . }}-config
+            - secretRef:
+                name: {{ include "atp.fullname" . }}-secret
+          readinessProbe:
+            httpGet:
+              path: /actuator/health
+              port: http
+            initialDelaySeconds: 60
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /actuator/health
+              port: http
+            initialDelaySeconds: 90
+            periodSeconds: 20
+          resources:
+            {{- toYaml .Values.bootstrap.resources | nindent 12 }}

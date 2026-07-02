@@ -1,0 +1,6 @@
+apiVersion: v2
+name: ai-training-platform
+description: 大模型技能培训平台 — Helm Chart（gateway + bootstrap + web-ui）
+type: application
+version: 1.0.0
+appVersion: "1.0.0-SNAPSHOT"

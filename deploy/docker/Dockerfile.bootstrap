@@ -1,0 +1,45 @@
+# syntax=docker/dockerfile:1
+
+FROM maven:3.9-eclipse-temurin-21 AS build
+WORKDIR /workspace
+
+COPY pom.xml .
+COPY platform-common/pom.xml platform-common/
+COPY platform-auth/pom.xml platform-auth/
+COPY crm-service/pom.xml crm-service/
+COPY student-service/pom.xml student-service/
+COPY lms-service/pom.xml lms-service/
+COPY finance-service/pom.xml finance-service/
+COPY career-service/pom.xml career-service/
+COPY bi-service/pom.xml bi-service/
+COPY notification-service/pom.xml notification-service/
+COPY admin-service/pom.xml admin-service/
+COPY gateway/pom.xml gateway/
+COPY platform-bootstrap/pom.xml platform-bootstrap/
+COPY coverage-report/pom.xml coverage-report/
+
+RUN mvn -B -pl platform-bootstrap -am dependency:go-offline -DskipTests
+
+COPY platform-common platform-common
+COPY platform-auth platform-auth
+COPY crm-service crm-service
+COPY student-service student-service
+COPY lms-service lms-service
+COPY finance-service finance-service
+COPY career-service career-service
+COPY bi-service bi-service
+COPY notification-service notification-service
+COPY admin-service admin-service
+COPY platform-bootstrap platform-bootstrap
+
+RUN mvn -B -pl platform-bootstrap -am package -DskipTests
+
+FROM eclipse-temurin:21-jre-alpine
+RUN addgroup -S atp && adduser -S atp -G atp
+WORKDIR /app
+COPY --from=build /workspace/platform-bootstrap/target/platform-bootstrap-*.jar app.jar
+USER atp
+EXPOSE 8081
+HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=5 \
+  CMD wget -qO- http://localhost:8081/actuator/health | grep -q '"status":"UP"' || exit 1
+ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-jar", "app.jar"]

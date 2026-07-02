@@ -1,0 +1,93 @@
+# 默认 values：适用于 minikube/kind 或内网 K8s 集群
+# 生产环境请配置 external 连接至托管 PostgreSQL / Redis / RabbitMQ
+
+nameOverride: ""
+fullnameOverride: ""
+
+image:
+  registry: ""
+  pullPolicy: IfNotPresent
+  pullSecrets: []
+
+bootstrap:
+  replicaCount: 1
+  image:
+    repository: ai-training-platform/bootstrap
+    tag: latest
+  resources:
+    requests:
+      cpu: 500m
+      memory: 768Mi
+    limits:
+      cpu: "2"
+      memory: 1536Mi
+
+gateway:
+  replicaCount: 1
+  image:
+    repository: ai-training-platform/gateway
+    tag: latest
+  service:
+    type: ClusterIP
+    port: 8080
+  resources:
+    requests:
+      cpu: 200m
+      memory: 256Mi
+    limits:
+      cpu: "1"
+      memory: 512Mi
+
+webui:
+  replicaCount: 1
+  image:
+    repository: ai-training-platform/web-ui
+    tag: latest
+  service:
+    type: ClusterIP
+    port: 80
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+ingress:
+  enabled: true
+  className: nginx
+  annotations: {}
+  host: atp.local
+  tls:
+    enabled: false
+    secretName: atp-tls
+
+database:
+  host: postgres
+  port: 5432
+  name: ai_training
+  user: postgres
+  existingSecret: ""
+  password: postgres
+
+cache:
+  host: redis
+  port: 6379
+  password: ""
+  existingSecret: ""
+
+messageQueue:
+  host: rabbitmq
+  port: 5672
+  user: guest
+  password: guest
+  vhost: /
+  existingSecret: ""
+
+jwt:
+  existingSecret: ""
+  secret: change-me-in-production
+
+cors:
+  allowedOrigins: "https://atp.local"

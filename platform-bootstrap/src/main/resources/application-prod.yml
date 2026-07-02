@@ -1,0 +1,19 @@
+spring:
+  autoconfigure:
+    exclude: []
+
+logging:
+  level:
+    root: INFO
+    com.aitrain.platform: INFO
+    org.springframework.security: WARN
+
+management:
+  endpoint:
+    health:
+      show-details: never
+  health:
+    redis:
+      enabled: true
+    rabbit:
+      enabled: true

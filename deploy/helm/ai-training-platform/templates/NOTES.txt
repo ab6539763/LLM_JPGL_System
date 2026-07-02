@@ -1,0 +1,16 @@
+1. 获取访问地址：
+
+{{- if .Values.ingress.enabled }}
+  http{{ if .Values.ingress.tls.enabled }}s{{ end }}://{{ .Values.ingress.host }}/
+{{- else }}
+  kubectl port-forward svc/{{ include "atp.fullname" . }}-webui 8088:{{ .Values.webui.service.port }}
+  浏览器访问 http://localhost:8088
+{{- end }}
+
+2. 默认登录账号：demo / admin / Admin@123456
+
+3. 查看 Pod 状态：
+   kubectl get pods -l app.kubernetes.io/instance={{ .Release.Name }}
+
+4. 查看 bootstrap 日志：
+   kubectl logs -l app.kubernetes.io/component=bootstrap -f
