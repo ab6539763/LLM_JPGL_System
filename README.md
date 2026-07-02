@@ -45,6 +45,7 @@
 | 第六阶段验证 | [docs/phase6/VERIFICATION.md](docs/phase6/VERIFICATION.md) |
 | 第七阶段验证 | [docs/phase7/VERIFICATION.md](docs/phase7/VERIFICATION.md) |
 | 第八阶段验证 | [docs/phase8/VERIFICATION.md](docs/phase8/VERIFICATION.md) |
+| 第九阶段验证 | [docs/phase9/VERIFICATION.md](docs/phase9/VERIFICATION.md) |
 
 ## 交付阶段
 
@@ -58,9 +59,10 @@
 | 第六阶段 | ✅ 完成 | 就业服务 + 通知 + 领域事件闭环 |
 | 第七阶段 | ✅ 完成 | BI 数据看板（事件事实表 + KPI 快照） |
 | 第八阶段 | ✅ 完成 | Admin 系统管理 + API Gateway |
-| 第九阶段~第十一阶段 | 规划中 | 前端、测试、部署 |
+| 第九阶段 | ✅ 完成 | Vue3 前端管理平台 + 经营驾驶舱 |
+| 第十阶段~第十一阶段 | 规划中 | 测试、部署 |
 
-## 快速启动（第二阶段）
+## 快速启动
 
 ```bash
 # 1. 启动依赖（或使用本地 PostgreSQL + Redis）
@@ -69,18 +71,25 @@ docker compose up -d
 # 2. 编译安装
 mvn clean install -DskipTests
 
-# 3. 启动应用
-mvn spring-boot:run -pl platform-bootstrap -Dspring-boot.run.profiles=dev
+# 3. 启动后端（两个终端）
+mvn spring-boot:run -pl platform-bootstrap -Dspring-boot.run.profiles=dev   # :8081
+mvn spring-boot:run -pl gateway                                              # :8080
 
-# 4. 登录测试
-curl -X POST http://localhost:8081/api/v1/auth/login \
+# 4. 启动前端（另开终端）
+cd web-ui && npm install && npm run dev   # http://localhost:5173
+
+# 5. API 登录测试（curl）
+curl -X POST http://localhost:8080/api/v1/auth/login \
   -H 'Content-Type: application/json' \
   -d '{"tenantCode":"demo","username":"admin","password":"Admin@123456"}'
 ```
 
 默认账号：`demo` / `admin` / `Admin@123456`
 
-API 文档：http://localhost:8081/swagger-ui.html
+- 前端管理平台：http://localhost:5173
+- API 文档：http://localhost:8081/swagger-ui.html
+
+前端开发服务器将 `/api` 代理至 Gateway `http://localhost:8080`。
 
 ## 本阶段验证方式（第一阶段）
 
