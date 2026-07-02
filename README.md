@@ -47,6 +47,7 @@
 | 第八阶段验证 | [docs/phase8/VERIFICATION.md](docs/phase8/VERIFICATION.md) |
 | 第九阶段验证 | [docs/phase9/VERIFICATION.md](docs/phase9/VERIFICATION.md) |
 | 第十阶段验证 | [docs/phase10/VERIFICATION.md](docs/phase10/VERIFICATION.md) |
+| 第十一阶段验证 | [docs/phase11/VERIFICATION.md](docs/phase11/VERIFICATION.md) |
 
 ## 交付阶段
 
@@ -62,7 +63,7 @@
 | 第八阶段 | ✅ 完成 | Admin 系统管理 + API Gateway |
 | 第九阶段 | ✅ 完成 | Vue3 前端管理平台 + 经营驾驶舱 |
 | 第十阶段 | ✅ 完成 | 测试体系（JaCoCo ≥70%、合规用例、CI、Vitest） |
-| 第十一阶段 | 规划中 | 部署 |
+| 第十一阶段 | ✅ 完成 | 部署（Docker Compose 全栈、Helm Chart、CI/CD） |
 
 ## 快速启动
 
@@ -106,6 +107,35 @@ cd web-ui && npm ci && npm run test:unit && npm run build
 ```
 
 CI 流水线见 `.github/workflows/ci.yml`（后端 `mvn verify` + 前端 Vitest/build）。
+
+## 部署（第十一阶段）
+
+### 一键全栈（推荐演示/集成验证）
+
+```bash
+cp .env.example .env   # 可选
+docker compose -f deploy/docker/docker-compose.yml up -d --build
+# 访问 http://localhost:8088
+```
+
+### 开发模式（仅基础设施）
+
+```bash
+docker compose up -d   # PostgreSQL + Redis + RabbitMQ
+mvn spring-boot:run -pl platform-bootstrap -Dspring-boot.run.profiles=dev
+mvn spring-boot:run -pl gateway
+cd web-ui && npm run dev
+```
+
+### Kubernetes（Helm）
+
+```bash
+helm upgrade --install atp deploy/helm/ai-training-platform \
+  --set jwt.secret="your-secret" \
+  --set database.host=<postgres-host>
+```
+
+详见 [docs/phase11/VERIFICATION.md](docs/phase11/VERIFICATION.md)。
 
 ## 本阶段验证方式（第一阶段）
 

@@ -1,0 +1,97 @@
+# CI/CD：构建 Docker 镜像并可选推送至容器仓库
+# 触发：main 分支 push、版本 tag、手动 workflow_dispatch
+# 推送需配置仓库 Secrets：REGISTRY_URL、REGISTRY_USERNAME、REGISTRY_PASSWORD
+
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+env:
+  IMAGE_TAG: ${{ github.sha }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Backend tests
+        run: mvn -B clean verify
+
+      - name: Frontend tests
+        working-directory: web-ui
+        run: |
+          npm ci
+          npm run test:unit
+          npm run build
+
+  build-images:
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build bootstrap image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/docker/Dockerfile.bootstrap
+          push: false
+          tags: ai-training-platform/bootstrap:${{ env.IMAGE_TAG }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build gateway image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/docker/Dockerfile.gateway
+          push: false
+          tags: ai-training-platform/gateway:${{ env.IMAGE_TAG }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Build web-ui image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: deploy/docker/Dockerfile.web-ui
+          push: false
+          tags: ai-training-platform/web-ui:${{ env.IMAGE_TAG }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # 配置 REGISTRY_* Secrets 后取消注释以启用镜像推送
+  # push-images:
+  #   needs: build-images
+  #   runs-on: ubuntu-latest
+  #   if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+  #   steps:
+  #     - uses: actions/checkout@v4
+  #     - name: Log in to registry
+  #       uses: docker/login-action@v3
+  #       with:
+  #         registry: ${{ secrets.REGISTRY_URL }}
+  #         username: ${{ secrets.REGISTRY_USERNAME }}
+  #         password: ${{ secrets.REGISTRY_PASSWORD }}
+  #     - name: Build and push
+  #       run: |
+  #         for svc in bootstrap gateway web-ui; do
+  #           docker build -f deploy/docker/Dockerfile.$svc -t $REGISTRY/ai-training-platform/$svc:$IMAGE_TAG .
+  #           docker push $REGISTRY/ai-training-platform/$svc:$IMAGE_TAG
+  #         done

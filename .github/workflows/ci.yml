@@ -27,7 +27,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: jacoco-report
-          path: target/site/jacoco-aggregate/
+          path: coverage-report/target/site/jacoco-aggregate/
 
   frontend-test:
     runs-on: ubuntu-latest
