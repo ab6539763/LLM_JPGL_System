@@ -46,6 +46,7 @@
 | 第七阶段验证 | [docs/phase7/VERIFICATION.md](docs/phase7/VERIFICATION.md) |
 | 第八阶段验证 | [docs/phase8/VERIFICATION.md](docs/phase8/VERIFICATION.md) |
 | 第九阶段验证 | [docs/phase9/VERIFICATION.md](docs/phase9/VERIFICATION.md) |
+| 第十阶段验证 | [docs/phase10/VERIFICATION.md](docs/phase10/VERIFICATION.md) |
 
 ## 交付阶段
 
@@ -60,7 +61,8 @@
 | 第七阶段 | ✅ 完成 | BI 数据看板（事件事实表 + KPI 快照） |
 | 第八阶段 | ✅ 完成 | Admin 系统管理 + API Gateway |
 | 第九阶段 | ✅ 完成 | Vue3 前端管理平台 + 经营驾驶舱 |
-| 第十阶段~第十一阶段 | 规划中 | 测试、部署 |
+| 第十阶段 | ✅ 完成 | 测试体系（JaCoCo ≥70%、合规用例、CI、Vitest） |
+| 第十一阶段 | 规划中 | 部署 |
 
 ## 快速启动
 
@@ -90,6 +92,20 @@ curl -X POST http://localhost:8080/api/v1/auth/login \
 - API 文档：http://localhost:8081/swagger-ui.html
 
 前端开发服务器将 `/api` 代理至 Gateway `http://localhost:8080`。
+
+## 测试（第十阶段）
+
+```bash
+# 后端：单元测试 + JaCoCo 覆盖率门禁（application/domain ≥ 70%）
+mvn clean verify
+
+# 聚合报告：coverage-report/target/site/jacoco-aggregate/index.html
+
+# 前端
+cd web-ui && npm ci && npm run test:unit && npm run build
+```
+
+CI 流水线见 `.github/workflows/ci.yml`（后端 `mvn verify` + 前端 Vitest/build）。
 
 ## 本阶段验证方式（第一阶段）
 

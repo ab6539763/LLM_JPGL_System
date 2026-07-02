@@ -25,6 +25,7 @@
         <module>admin-service</module>
         <module>gateway</module>
         <module>platform-bootstrap</module>
+        <module>coverage-report</module>
     </modules>
 
     <properties>
@@ -46,6 +47,7 @@
         <mapstruct.version>1.6.3</mapstruct.version>
         <lombok.version>1.18.36</lombok.version>
         <hutool.version>5.8.34</hutool.version>
+        <jacoco.minimum.coverage>0.70</jacoco.minimum.coverage>
     </properties>
 
     <dependencyManagement>
@@ -183,10 +185,41 @@
                 <artifactId>gateway</artifactId>
                 <version>${project.version}</version>
             </dependency>
+            <dependency>
+                <groupId>com.aitrain.platform</groupId>
+                <artifactId>platform-bootstrap</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>com.aitrain.platform</groupId>
+                <artifactId>coverage-report</artifactId>
+                <version>${project.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
     <build>
+        <plugins>
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>test</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
         <pluginManagement>
             <plugins>
                 <plugin>

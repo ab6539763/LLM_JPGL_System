@@ -44,6 +44,35 @@ class RefundCalculationEngineTest {
     }
 
     @Test
+    void calculate_twoLessonsConsumed_stageRefund() {
+        RefundPolicy policy = new RefundPolicy();
+        policy.setId(1L);
+        policy.setPolicyType("BY_STAGE");
+        policy.setRulesJson("""
+                {"coolingOffDays":7,"coolingOffFullRefund":true,"deductionFee":500,
+                 "stages":[
+                   {"maxLessonPercent":25,"refundRatio":0.75},
+                   {"maxLessonPercent":50,"refundRatio":0.50},
+                   {"maxLessonPercent":100,"refundRatio":0.00}
+                 ]}
+                """);
+
+        EscrowAccount account = new EscrowAccount();
+        account.setTotalPrepaid(new BigDecimal("19800"));
+        account.setTotalRecognized(new BigDecimal("825.00"));
+        account.setRefundableBalance(new BigDecimal("18975.00"));
+
+        // TC-COMP-002: 2 lessons out of 48 ≈ 4.2% → 75% stage refund
+        RefundCalculationResult result = engine.calculate(policy, account, 2, 48,
+                LocalDateTime.now().minusDays(30));
+
+        assertThat(result.isCoolingOffApplied()).isFalse();
+        assertThat(result.getConsumedLessonPercent()).isLessThanOrEqualTo(25);
+        assertThat(result.getGrossRefund()).isEqualByComparingTo("14850.00");
+        assertThat(result.getFinalRefund()).isEqualByComparingTo("14350.00");
+    }
+
+    @Test
     void calculate_byStage_afterCoolingOff() {
         RefundPolicy policy = new RefundPolicy();
         policy.setId(1L);
